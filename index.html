@@ -67,7 +67,7 @@
             margin: 2rem auto 4rem;
             padding: 0 1rem;
             display: grid;
-            grid-template-columns: 1.1fr 0.9fr;
+            grid-template-columns: 1.05fr 0.95fr;
             gap: 3rem;
             align-items: center;
         }
@@ -77,16 +77,20 @@
         }
 
         .hero h1 {
-            font-size: 2.5rem;
-            line-height: 1.3;
+            font-size: clamp(1.75rem, 2.7vw, 2.3rem);
+            line-height: 1.35;
             margin-bottom: 1.5rem;
             background: linear-gradient(135deg, #fff 0%, var(--accent) 100%);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
         }
 
+        .nowrap {
+            white-space: nowrap;
+        }
+
         .hero p {
-            font-size: 1.15rem;
+            font-size: 1.1rem;
             color: var(--text-sub);
             margin-bottom: 2.5rem;
         }
@@ -116,7 +120,7 @@
 
         .app-screenshot {
             width: 100%;
-            max-width: 480px;
+            max-width: 520px;
             height: auto;
             border-radius: 12px;
             border: 1px solid #334155;
@@ -196,9 +200,9 @@
             font-weight: bold;
         }
 
-        /* 画面ギャラリーセクション */
+        /* 画面ギャラリーセクション（1枚でもバランス良く表示） */
         .gallery-section {
-            max-width: 1200px;
+            max-width: 1000px;
             margin: 6rem auto;
             padding: 0 1rem;
         }
@@ -212,12 +216,6 @@
             -webkit-text-fill-color: transparent;
         }
 
-        .gallery-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(450px, 1fr));
-            gap: 2.5rem;
-        }
-
         .gallery-card {
             background-color: var(--card-bg);
             border: 1px solid #334155;
@@ -225,6 +223,7 @@
             overflow: hidden;
             display: flex;
             flex-direction: column;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
         }
 
         .gallery-card img {
@@ -234,18 +233,18 @@
         }
 
         .gallery-card-body {
-            padding: 1.8rem;
+            padding: 2rem;
         }
 
         .gallery-card-body h3 {
-            font-size: 1.3rem;
+            font-size: 1.4rem;
             color: var(--accent);
             margin-bottom: 0.6rem;
         }
 
         .gallery-card-body p {
             color: var(--text-sub);
-            font-size: 0.95rem;
+            font-size: 1rem;
         }
 
         /* 機能グリッド */
@@ -448,13 +447,11 @@
             .highlight-section {
                 grid-template-columns: 1fr;
             }
-            .gallery-grid {
-                grid-template-columns: 1fr;
-            }
         }
 
         @media (max-width: 768px) {
-            .hero h1 { font-size: 2.2rem; }
+            .hero h1 { font-size: 1.7rem; }
+            .nowrap { white-space: normal; }
             .hero p { font-size: 1rem; }
         }
     </style>
@@ -465,30 +462,30 @@
             <img src="WANDS-FGX-ICON.png" alt="WANDS-FGX Icon" class="logo-icon">
             <div class="logo">WANDS-FGX</div>
         </div>
-        <a href="https://github.com/roseGarden2500/WANDS-FGX_LP/releases/latest" class="cta-btn" style="padding: 0.5rem 1.2rem; font-size: 0.9rem;">ダウンロード</a>
+        <a href="https://github.com/roseGarden2500/WANDS-FGX_LP/releases/download/v1.0.0/WANDS-FGX_v1.0.0.zip" class="cta-btn" style="padding: 0.5rem 1.2rem; font-size: 0.9rem;">ダウンロード</a>
     </header>
 
     <!-- 1. ヒーローセクション（ファーストビュー） -->
     <section class="hero" id="download">
         <div class="hero-text">
-            <h1>Wi-Fi の混雑とリンク速度を<br>ひと目で診断</h1>
-            <p>「最近Wi-Fiが遅い」「不安定になる」と思ったらスキャンするだけ。<br>周囲のアクセスポイントのチャネル競合・電波強度（RSSI）・接続中APのリンク速度（Mbps）をシンプルに一覧化し、チャネル見直しの判断材料を素早く可視化します。</p>
-            <a href="https://github.com/roseGarden2500/WANDS-FGX_LP/releases/latest" class="cta-btn">最新版をダウンロード（無料）</a>
+            <h1><span class="nowrap">Wi-Fi の混雑とリンク速度を</span><br>ひと目で診断</h1>
+            <p>「最近Wi-Fiが遅い」「特定の時間だけ接続が切れることがある」「不安定になる」と思ったらスキャンするだけ。<br>周囲のアクセスポイントのチャネル競合・電波強度（RSSI）・接続中APのリンク速度（Mbps）をシンプルに一覧化し、チャネル見直しの判断材料を素早く可視化します。</p>
+            <a href="https://github.com/roseGarden2500/WANDS-FGX_LP/releases/download/v1.0.0/WANDS-FGX_v1.0.0.zip" class="cta-btn">最新版をダウンロード（無料）</a>
         </div>
         <div class="hero-image-wrapper">
-            <img src="WANDS-FGX-Main.png" alt="WANDS-FGX メイン画面" class="app-screenshot">
+            <img src="WANDS-FGX-Main.jpg" alt="WANDS-FGX 初期画面" class="app-screenshot">
         </div>
     </section>
 
     <!-- 2. 【最重要】ミニマル診断＆リンク速度可視化ハイライト -->
     <section class="highlight-section">
         <div class="highlight-image">
-            <img src="WANDS-FGX-Scan.png" alt="スキャン結果と競合サマリーの表示" class="app-screenshot">
+            <img src="WANDS-FGX-Scan.jpg" alt="再スキャン結果と競合サマリーの表示" class="app-screenshot">
         </div>
         <div class="highlight-text">
             <span class="highlight-badge">迷わないミニマル設計</span>
-            <h2>複雑な指標は排して、<br>本当に必要な<br>「競合」と「リンク速度」に集中</h2>
-            <p>ping や再送率といった煩雑な数値を削ぎ落とし、チャネル変更の効果を判断しやすい実用情報だけに絞り込んでいます。</p>
+            <h2>付帯的な指標は排して、<br>本当に必要な<br>「競合」と「リンク速度」に集中</h2>
+            <p>ping や再送率といった付帯的な数値を削ぎ落とし、チャネル変更の効果を判断しやすい実用情報だけに絞り込んでいます。</p>
             <ul class="highlight-list">
                 <li><strong>📶 競合サマリー：</strong> 基準APにチェックを入れるだけで、同一帯域の競合数と強い競合を即座に集計</li>
                 <li><strong>⚡ リンク速度（Mbps）：</strong> 送受信を統合した「リンク速度」列で、接続中APの実測レートを分かりやすく表示</li>
@@ -497,23 +494,14 @@
         </div>
     </section>
 
-    <!-- 3. 画面ギャラリーセクション -->
+    <!-- 3. 画面ギャラリーセクション（スナップショット比較） -->
     <section class="gallery-section">
-        <h2 class="section-title">状況把握から改善後の比較までスムーズに</h2>
-        <div class="gallery-grid">
-            <div class="gallery-card">
-                <img src="WANDS-FGX-Compare.png" alt="スナップショット比較画面の例">
-                <div class="gallery-card-body">
-                    <h3>スナップショット比較で変化を確認</h3>
-                    <p>チャネル変更やルーター再起動の前後で保存されたログを比較し、周囲の競合状況や電波強度（RSSI）がどう変わったかを振り返ることができます。</p>
-                </div>
-            </div>
-            <div class="gallery-card">
-                <img src="WANDS-FGX-Log.png" alt="CSV出力・ログ管理画面の例">
-                <div class="gallery-card-body">
-                    <h3>CSV保存とクリーンなログ管理</h3>
-                    <p>ワンクリックでCSV出力できるほか、「古いログ整理」「ログ全削除」「ログフォルダを開く」を備え、ローカルに溜まったJSONログも手軽に管理できます。</p>
-                </div>
+        <h2 class="section-title">スナップショット比較で変化を即座に確認</h2>
+        <div class="gallery-card">
+            <img src="WANDS-FGX-Comparison.jpg" alt="スナップショット比較画面の例">
+            <div class="gallery-card-body">
+                <h3>前後差を自動で抽出して見比べやすく</h3>
+                <p>チャネル変更や時間帯ごとのスキャンログを選択して「比較」をクリックするだけ。新規出現・消失したAPや競合の悪化・改善、接続リンク速度の差分をひと目で把握できます。</p>
             </div>
         </div>
     </section>
@@ -523,7 +511,7 @@
         <div class="feature-card">
             <div class="feature-icon">📡</div>
             <h3>2.4GHz / 5GHz の周辺 AP を一覧化</h3>
-            <p>SSID・BSSID・帯域・チャネル（Ch）・チャネル幅・RSSI（dBm）・競合・備考を見やすい表形式で表示。非公開SSIDもしっかり識別します。</p>
+            <p>SSID・BSSID・帯域・チャネル（Ch）・チャネル幅・RSSI（dBm）・競合・備考を見やすい表形式で表示。非公開SSIDやDFS帯もしっかり識別します。</p>
         </div>
         <div class="feature-card">
             <div class="feature-icon">⚡</div>
